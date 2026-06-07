@@ -1,0 +1,7 @@
+name: local-codex-plugin-installer
+version: 1
+interfaces:
+  - type: openai
+    display_name: Local Codex Plugin Installer
+    short_description: Install Codex plugins locally from GitHub
+    default_prompt: Install this GitHub Codex plugin locally.
