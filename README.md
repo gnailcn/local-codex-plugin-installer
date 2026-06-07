@@ -35,13 +35,41 @@
 
 ## 安装这个技能
 
-把本仓库复制到你的 Codex 技能目录：
+Codex 的个人技能目录通常是：
+
+```text
+Windows: %USERPROFILE%\.codex\skills
+macOS/Linux: ~/.codex/skills
+```
+
+安装后，本技能应位于：
+
+```text
+%USERPROFILE%\.codex\skills\local-codex-plugin-installer
+```
+
+### 方式一：让 Codex 帮你安装
+
+如果你已经有能安装 GitHub skill 的 Codex 技能或助手，可以直接对 Codex 说：
+
+```text
+请把这个技能安装到我的 Codex 个人技能目录：
+https://github.com/gnailcn/local-codex-plugin-installer
+```
+
+安装完成后，重启 Codex 或新开线程，让 Codex 重新加载技能列表。
+
+### 方式二：手动安装
+
+在 PowerShell 中运行：
 
 ```powershell
 git clone https://github.com/gnailcn/local-codex-plugin-installer.git "$env:USERPROFILE\.codex\skills\local-codex-plugin-installer"
 ```
 
-然后重启 Codex 或新开线程，让 Codex 重新加载技能列表。
+如果目录已经存在，先备份或删除旧目录，再重新 clone。
+
+安装完成后，重启 Codex 或新开线程，让 Codex 重新加载技能列表。
 
 ## 使用方法
 
@@ -51,7 +79,15 @@ git clone https://github.com/gnailcn/local-codex-plugin-installer.git "$env:USER
 帮我用 local-codex-plugin-installer 安装这个 Codex 插件：https://github.com/owner/repo
 ```
 
-也可以直接运行脚本：
+如果插件在仓库子目录里，可以给出 GitHub tree 链接：
+
+```text
+帮我用 local-codex-plugin-installer 安装这个 Codex 插件：https://github.com/owner/repo/tree/main/path/to/plugin
+```
+
+### 高级用法：直接运行脚本
+
+通常不需要手动运行 Python 脚本；这是给自动化、排错或不通过 Codex 对话时使用的。
 
 ```powershell
 python "$env:USERPROFILE\.codex\skills\local-codex-plugin-installer\scripts\install_local_codex_plugin.py" "https://github.com/owner/repo"
@@ -121,11 +157,39 @@ After restarting Codex, open `Plugins`, switch to the `Personal` source, then in
 
 ## Install This Skill
 
-Clone this repository into your Codex skills directory:
+The personal Codex skills directory is usually:
+
+```text
+Windows: %USERPROFILE%\.codex\skills
+macOS/Linux: ~/.codex/skills
+```
+
+After installation, this skill should live at:
+
+```text
+%USERPROFILE%\.codex\skills\local-codex-plugin-installer
+```
+
+### Option 1: Ask Codex To Install It
+
+If you already have a Codex helper or skill that can install GitHub skills, ask Codex:
+
+```text
+Please install this skill into my personal Codex skills directory:
+https://github.com/gnailcn/local-codex-plugin-installer
+```
+
+Restart Codex or start a new thread so Codex can reload the skill list.
+
+### Option 2: Manual Install
+
+Run this in PowerShell:
 
 ```powershell
 git clone https://github.com/gnailcn/local-codex-plugin-installer.git "$env:USERPROFILE\.codex\skills\local-codex-plugin-installer"
 ```
+
+If the target directory already exists, back it up or remove it before cloning again.
 
 Restart Codex or start a new thread so Codex can reload the skill list.
 
@@ -137,7 +201,15 @@ In Codex, ask:
 Use local-codex-plugin-installer to install this Codex plugin: https://github.com/owner/repo
 ```
 
-You can also run the helper script directly:
+For a plugin in a repository subdirectory, provide the GitHub tree URL:
+
+```text
+Use local-codex-plugin-installer to install this Codex plugin: https://github.com/owner/repo/tree/main/path/to/plugin
+```
+
+### Advanced Usage: Run The Script Directly
+
+Most users do not need to run the Python script manually. It is included for automation, troubleshooting, or use outside a Codex conversation.
 
 ```powershell
 python "$env:USERPROFILE\.codex\skills\local-codex-plugin-installer\scripts\install_local_codex_plugin.py" "https://github.com/owner/repo"
